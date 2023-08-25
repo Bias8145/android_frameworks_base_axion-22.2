@@ -536,14 +536,13 @@ public class BatteryExternalStatsWorker implements BatteryStatsImpl.ExternalStat
                                     resultReceiver.send(0, bundle);
                                 }
 
-                                @Override
-                                public void onBluetoothActivityEnergyInfoError(int errorCode) {
-                                    Slog.w(TAG, "error reading Bluetooth stats: " + errorCode);
-                                    Bundle bundle = new Bundle();
-                                    bundle.putParcelable(
-                                            BatteryStats.RESULT_RECEIVER_CONTROLLER_KEY, null);
-                                    resultReceiver.send(0, bundle);
-                                }
+                            @Override
+                            public void onBluetoothActivityEnergyInfoError(int errorCode) {
+                                //Slog.w(TAG, "error reading Bluetooth stats: " + errorCode);
+                                Bundle bundle = new Bundle();
+                                bundle.putParcelable(
+                                        BatteryStats.RESULT_RECEIVER_CONTROLLER_KEY, null);
+                                resultReceiver.send(0, bundle);
                             }
                     );
                     bluetoothReceiver = resultReceiver;
@@ -569,14 +568,13 @@ public class BatteryExternalStatsWorker implements BatteryStatsImpl.ExternalStat
                                     temp.complete(result);
                                 }
 
-                                @Override
-                                public void onError(TelephonyManager.ModemActivityInfoException e) {
-                                    Slog.w(TAG, "error reading modem stats:" + e);
-                                    temp.complete(null);
-                                }
-                            });
-                    modemFuture = temp;
-                }
+                            @Override
+                            public void onError(TelephonyManager.ModemActivityInfoException e) {
+                                //Slog.w(TAG, "error reading modem stats:" + e);
+                                temp.complete(null);
+                            }
+                        });
+                modemFuture = temp;
             }
             if (!railUpdated) {
                 synchronized (mStats) {
