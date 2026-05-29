@@ -10013,9 +10013,9 @@ public final class ViewRootImpl implements ViewParent,
 
                 mAccessibilityManager.removeAccessibilityStateChangeListener(
                         mAccessibilityInteractionConnectionManager);
-                mAccessibilityManager.removeHighTextContrastStateChangeListener(
+                mAccessibilityManager.removeHighContrastTextStateChangeListener(
                         mHighContrastTextManager);
-                mDisplayManager.unregisterDisplayListener(mDisplayListener);
+                DisplayManagerGlobal.getInstance().unregisterDisplayListener(mDisplayListener);
             }
 
             destroyHardwareRenderer();

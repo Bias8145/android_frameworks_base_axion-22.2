@@ -544,6 +544,7 @@ public class BatteryExternalStatsWorker implements BatteryStatsImpl.ExternalStat
                                         BatteryStats.RESULT_RECEIVER_CONTROLLER_KEY, null);
                                 resultReceiver.send(0, bundle);
                             }
+                        }
                     );
                     bluetoothReceiver = resultReceiver;
                 }
@@ -573,10 +574,12 @@ public class BatteryExternalStatsWorker implements BatteryStatsImpl.ExternalStat
                                 //Slog.w(TAG, "error reading modem stats:" + e);
                                 temp.complete(null);
                             }
-                        });
+                        }
+                    );
                 modemFuture = temp;
             }
-            if (!railUpdated) {
+        }
+        if (!railUpdated) {
                 synchronized (mStats) {
                     mStats.updateRailStatsLocked();
                 }
